@@ -5,6 +5,7 @@ import Dashboard from '../src/components/Dashboard';
 import Board from '../src/components/Board';
 import LogView from '../src/components/LogView';
 import More from '../src/components/More';
+import Project from '../src/components/Project';
 import { SEED_SETTINGS, SEED_TASKS } from '../shared/seed';
 import type { TrackerData } from '../shared/types';
 
@@ -18,6 +19,15 @@ const noop = async () => undefined;
 const text = (n: React.ReactElement) => renderToString(n).replace(/<!-- -->/g, '').replace(/&#x27;/g, "'");
 
 describe('screens render without errors', () => {
+  it('project tab shows the title, supervisor, objectives and live progress', () => {
+    const html = text(<Project data={data} />);
+    expect(html).toContain('An Edge-Optimized Deep Learning Framework');
+    expect(html).toContain('Ms. Maheshika Dayananda');
+    expect(html).toContain('LS02-231040');
+    for (const o of ['Severity grading', 'Image quality check', 'Edge optimisation', 'Lesion-based explainability', 'Knowledge-driven decision support']) expect(html).toContain(o);
+    expect(html).toContain('APTOS 2019');
+    expect(html).toContain('0/5 tasks');
+  });
   it('dashboard shows the target and objectives', () => {
     const html = text(<Dashboard data={data} />);
     expect(html).toContain('Progress against the plan');

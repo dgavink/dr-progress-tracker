@@ -7,12 +7,13 @@ import Dashboard from './components/Dashboard';
 import LogView from './components/LogView';
 import Login from './components/Login';
 import More from './components/More';
+import Project from './components/Project';
 
-type Tab = 'dashboard' | 'board' | 'log' | 'more';
+type Tab = 'dashboard' | 'project' | 'board' | 'log' | 'more';
 type SaveState = 'saved' | 'saving' | 'error';
 type Patch = { tasks?: Task[]; logs?: LogEntry[]; settings?: Settings };
 
-const TABS: [Tab, string][] = [['dashboard', 'Dashboard'], ['board', 'Board'], ['log', 'Daily log'], ['more', 'Settings & export']];
+const TABS: [Tab, string][] = [['dashboard', 'Dashboard'], ['project', 'Project'], ['board', 'Board'], ['log', 'Daily log'], ['more', 'Settings & export']];
 
 export default function App() {
   const [me, setMe] = useState<Me | null | undefined>(undefined); // undefined = checking
@@ -136,6 +137,8 @@ export default function App() {
           <p className="muted">Loading your data…</p>
         ) : tab === 'dashboard' ? (
           <Dashboard data={data} />
+        ) : tab === 'project' ? (
+          <Project data={data} />
         ) : tab === 'board' ? (
           <Board data={data} role={me.role} onTasks={(tasks) => change({ tasks })} onComment={addComment} />
         ) : tab === 'log' ? (
