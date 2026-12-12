@@ -1,22 +1,15 @@
 :root {
-  /* Claude-style palette: ivory paper, warm ink, clay accent */
-  --bg: #f5f4ed; --surface: #faf9f5; --surface-2: #f0eee6; --ink: #141413; --muted: #6f6e68; --line: #e3e0d3;
-  --brand: #c96442; --brand-ink: #ffffff; --brand-soft: #f3e4dc; --amber: #d99a2b;
-  --good: #4f8a5b; --warn: #b9770e; --bad: #b53333;
+  color-scheme: dark;
+  /* Black theme with Claude's clay accent */
+  --bg: #000000; --surface: #101010; --surface-2: #1a1a19; --ink: #f5f4ed; --muted: #a3a29a; --line: #2b2b29;
+  --brand: #d97757; --brand-ink: #14110f; --brand-soft: #2e1d16; --amber: #e5b04d;
+  --good: #7fb88a; --warn: #e0a24a; --bad: #e88a82;
   --todo: #8d8b82; --inprogress: var(--brand); --hold: var(--warn); --done: var(--good);
-  --hero-bg: #faf9f5; --hero-ink: #141413; --hero-dim: #6f6e68; --ring-track: #e3e0d3; --art-bg: #262624;
+  --hero-bg: #101010; --hero-ink: #f5f4ed; --hero-dim: #a3a29a; --ring-track: #2b2b29; --art-bg: #000000;
   --serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --r-panel: 12px; --r-ctl: 8px;
   font-family: var(--sans); color: var(--ink);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #262624; --surface: #30302e; --surface-2: #3a3a37; --ink: #faf9f5; --muted: #a9a79d; --line: #46453f;
-    --brand: #d97757; --brand-ink: #1f1e1d; --brand-soft: #4a3a33; --amber: #e5b04d;
-    --good: #7fb88a; --warn: #e0a24a; --bad: #e88a82;
-    --hero-bg: #30302e; --hero-ink: #faf9f5; --hero-dim: #a9a79d; --ring-track: #46453f;
-  }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -138,7 +131,7 @@ fieldset:disabled input, fieldset:disabled select, fieldset:disabled textarea { 
 
 /* ---------- modal, comments, log ---------- */
 .modal { width: min(640px, calc(100vw - 2rem)); max-height: 92vh; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); color: var(--ink); padding: 1.3rem; }
-.modal::backdrop { background: rgba(5, 10, 16, .6); }
+.modal::backdrop { background: rgba(0, 0, 0, .75); }
 .comments { margin-top: 1.1rem; border-top: 1px solid var(--line); padding-top: .9rem; }
 .comments h3 { margin-bottom: .5rem; }
 .comments ul { list-style: none; padding: 0; margin: 0 0 .7rem; display: flex; flex-direction: column; gap: .5rem; }
