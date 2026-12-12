@@ -34,10 +34,10 @@ export default function Login({ onLogin }: { onLogin: (me: Me) => void }) {
         <form className="login" onSubmit={submit}>
           <h1>Research progress tracker</h1>
           <p className="muted">Diabetic retinopathy triage project</p>
-          <div className="login-credits">
-            <div><span>By</span><strong>{detail('Student')}</strong></div>
-            <div><span>Supervisor</span><strong>{detail('Supervisor')}</strong></div>
-          </div>
+          <p className="login-credits">
+            <span>by {detail('Student')}</span>
+            <span className="login-sup">Supervised by {detail('Supervisor')}</span>
+          </p>
           <label>
             Username
             <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoFocus required />
