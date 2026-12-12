@@ -22,6 +22,7 @@ export default function Board({ data, role, onTasks, onComment }: Props) {
   const [editing, setEditing] = useState<{ task: Task; isNew: boolean } | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
   const [filter, setFilter] = useState('All');
+  const [col, setCol] = useState<Status>('todo'); // the column shown on phones
   const student = role === 'student';
   const today = todayStr();
 
@@ -44,6 +45,14 @@ export default function Board({ data, role, onTasks, onComment }: Props) {
         {student && <button className="btn primary push" onClick={() => setEditing({ task: blankTask(), isNew: true })}>+ Add task</button>}
       </div>
 
+      <div className="col-tabs" role="tablist" aria-label="Status">
+        {STATUSES.map((s) => (
+          <button key={s} role="tab" aria-selected={col === s} className={col === s ? 'active' : ''} onClick={() => setCol(s)}>
+            <i className={`status-dot ${s}`} />{STATUS_LABEL[s]} <span className="count">{visible.filter((t) => t.status === s).length}</span>
+          </button>
+        ))}
+      </div>
+
       <div className="board">
         {STATUSES.map((s) => {
           const list = visible.filter((t) => t.status === s);
@@ -51,7 +60,7 @@ export default function Board({ data, role, onTasks, onComment }: Props) {
           return (
             <section
               key={s}
-              className={`column ${s} ${dragId ? 'droppable' : ''}`}
+              className={`column ${s} ${dragId ? 'droppable' : ''} ${col === s ? 'col-current' : ''}`}
               aria-label={STATUS_LABEL[s]}
               onDragOver={(e) => student && e.preventDefault()}
               onDrop={(e) => {

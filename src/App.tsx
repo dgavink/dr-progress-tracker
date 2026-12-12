@@ -15,6 +15,7 @@ type SaveState = 'saved' | 'saving' | 'error';
 type Patch = { tasks?: Task[]; logs?: LogEntry[]; settings?: Settings };
 
 const TABS: [Tab, string][] = [['dashboard', 'Dashboard'], ['project', 'Project'], ['board', 'Board'], ['log', 'Daily log'], ['more', 'Settings & export']];
+const SHORT: Partial<Record<Tab, string>> = { log: 'Log', more: 'Settings' }; // labels for the phone bottom bar
 
 export default function App() {
   const [me, setMe] = useState<Me | null | undefined>(undefined); // undefined = checking
@@ -117,9 +118,10 @@ export default function App() {
         </div>
         <nav className="nav" aria-label="Sections">
           {TABS.map(([id, label]) => (
-            <button key={id} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
+            <button key={id} aria-label={label} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
               <Icon name={id} />
-              <span>{label}</span>
+              <span className="nav-long">{label}</span>
+              <span className="nav-short">{SHORT[id] ?? label}</span>
               {id === 'board' && student && unread > 0 ? <span className="badge new">{unread}</span> : null}
             </button>
           ))}
@@ -127,6 +129,11 @@ export default function App() {
       </aside>
 
       <div className="content">
+        <div className="topbar">
+          <RetinaLive className="topbar-mark" />
+          <strong>Research</strong>
+          <span>{student ? 'Gavin' : 'Supervisor'}</span>
+        </div>
         <header className="page-head">
           <div>
             <h1>{title}</h1>
