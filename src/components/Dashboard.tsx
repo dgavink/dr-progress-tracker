@@ -1,7 +1,7 @@
 import { actualPercentAt, counts, percentByObjective, targetPercentAt, toDateStr, toMs, weeklyHours } from '../../shared/progress';
 import type { TrackerData } from '../../shared/types';
 import { fmtDate, objectiveColor, todayStr } from '../util';
-import FundusArt from './FundusArt';
+import RetinaLive from './RetinaLive';
 import Ring from './Ring';
 
 const DAY = 86_400_000;
@@ -65,7 +65,7 @@ export default function Dashboard({ data }: { data: TrackerData }) {
   return (
     <div className="stack">
       <section className="hero" aria-label="Overall progress">
-        <FundusArt className="hero-art" />
+        <RetinaLive className="hero-art" />
         <Ring percent={overall} expected={expected} target={settings.targetPercent} />
         <div className="hero-text">
           <p className={`hero-status ${behind ? 'behind' : 'ontrack'}`}>

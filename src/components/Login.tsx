@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api';
 import type { Me } from '../api';
-import FundusArt from './FundusArt';
+import RetinaLive from './RetinaLive';
 
 export default function Login({ onLogin }: { onLogin: (me: Me) => void }) {
   const [username, setUsername] = useState('');
@@ -25,7 +25,7 @@ export default function Login({ onLogin }: { onLogin: (me: Me) => void }) {
   return (
     <main className="login-page">
       <section className="login-brand" aria-hidden="true">
-        <FundusArt className="login-art" />
+        <RetinaLive className="login-art" />
       </section>
       <section className="login-side">
         <form className="login" onSubmit={submit}>

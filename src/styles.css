@@ -71,7 +71,7 @@ fieldset:disabled input, fieldset:disabled select, fieldset:disabled textarea { 
 /* ---------- login ---------- */
 .login-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .login-brand { background: var(--art-bg); display: grid; place-items: center; overflow: hidden; position: relative; }
-.login-art { width: min(78%, 560px); height: auto; filter: drop-shadow(0 0 70px rgba(239, 124, 58, .35)); }
+.login-art { width: min(78%, 560px); height: auto; filter: drop-shadow(0 0 60px rgba(217, 119, 87, .25)); }
 .login-side { display: grid; place-items: center; padding: 2rem; }
 .login { width: min(380px, 100%); display: flex; flex-direction: column; gap: 1rem; }
 .login h1 { font-size: 1.8rem; line-height: 1.15; }
@@ -79,7 +79,7 @@ fieldset:disabled input, fieldset:disabled select, fieldset:disabled textarea { 
 
 /* ---------- dashboard hero ---------- */
 .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 230px 1fr; gap: 1.8rem; align-items: center; background: var(--hero-bg); color: var(--hero-ink); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 1.5rem 1.8rem; }
-.hero-art { position: absolute; right: -90px; top: 50%; width: 420px; height: 420px; transform: translateY(-50%); opacity: .12; pointer-events: none; }
+.hero-art { position: absolute; right: -90px; top: 50%; width: 420px; height: 420px; transform: translateY(-50%); opacity: .35; pointer-events: none; }
 .hero > * { position: relative; }
 .hero-art { position: absolute; }
 .ring { width: 100%; max-width: 230px; height: auto; }
@@ -179,3 +179,19 @@ fieldset:disabled input, fieldset:disabled select, fieldset:disabled textarea { 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- live retina ---------- */
+.retina-vessel { stroke: #a8442a; stroke-width: 4; opacity: .55; }
+.retina-flow { stroke: #ffb48f; stroke-width: 2; stroke-dasharray: 4 22; opacity: .9; animation: retina-flow 2.6s linear infinite; }
+@keyframes retina-flow { to { stroke-dashoffset: -52; } }
+.retina-macula { fill: #8a3a20; opacity: .5; transform-box: fill-box; transform-origin: center; animation: retina-breathe 5s ease-in-out infinite; }
+.retina-disc { transform-box: fill-box; transform-origin: center; animation: retina-pulse 1.8s ease-in-out infinite; }
+@keyframes retina-pulse { 0%, 100% { transform: scale(1); opacity: .85; } 40% { transform: scale(1.1); opacity: 1; } }
+@keyframes retina-breathe { 0%, 100% { transform: scale(1); opacity: .45; } 50% { transform: scale(1.18); opacity: .6; } }
+.retina-sweep { transform-origin: 200px 200px; animation: retina-spin 7s linear infinite; }
+@keyframes retina-spin { to { transform: rotate(360deg); } }
+.retina-lesion { fill: #f5f4ed; animation: retina-blink 7s ease-in-out infinite; opacity: 0; }
+@keyframes retina-blink { 0%, 8% { opacity: 0; } 14%, 40% { opacity: 1; } 55%, 100% { opacity: 0; } }
+.retina-ping { fill: none; stroke: #f5f4ed; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: retina-ping 2.4s ease-out infinite; }
+@keyframes retina-ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+.brand-mark.retina .retina-sweep, .brand-mark.retina .retina-lesion { display: none; }

@@ -6,7 +6,7 @@ import Board from './components/Board';
 import Dashboard from './components/Dashboard';
 import LogView from './components/LogView';
 import Login from './components/Login';
-import FundusArt from './components/FundusArt';
+import RetinaLive from './components/RetinaLive';
 import More from './components/More';
 import Project from './components/Project';
 
@@ -109,7 +109,7 @@ export default function App() {
     <div className="shell">
       <aside className="side">
         <div className="brand">
-          <FundusArt className="brand-mark" />
+          <RetinaLive className="brand-mark" />
           <div>
             <strong>DR research</strong>
             <span>{student ? 'Student' : 'Supervisor'}</span>
