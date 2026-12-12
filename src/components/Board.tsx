@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { STATUSES, STATUS_LABEL } from '../../shared/types';
 import type { Comment, Role, Status, Task, TrackerData } from '../../shared/types';
-import { fmtDate, todayStr, uid } from '../util';
+import { fmtDate, objectiveColor, todayStr, uid } from '../util';
 import TaskEditor, { withStatus } from './TaskEditor';
 
 interface Props {
@@ -60,7 +60,7 @@ export default function Board({ data, role, onTasks, onComment }: Props) {
                 setDragId(null);
               }}
             >
-              <h2>{STATUS_LABEL[s]} <span className="count">{list.length}</span><span className="muted small"> · {hours} h</span></h2>
+              <h2><i className={`status-dot ${s}`} />{STATUS_LABEL[s]} <span className="count">{list.length}</span><span className="muted small col-hours">{hours} h</span></h2>
               {list.map((t) => {
                 const cs = forTask(t.id);
                 const unread = cs.filter((c) => c.author === 'supervisor' && !c.readByStudent).length;
@@ -69,6 +69,7 @@ export default function Board({ data, role, onTasks, onComment }: Props) {
                   <article
                     key={t.id}
                     className={`task ${dragId === t.id ? 'dragging' : ''}`}
+                    style={{ borderLeftColor: objectiveColor(t.objective) }}
                     draggable={student}
                     onDragStart={() => setDragId(t.id)}
                     onDragEnd={() => setDragId(null)}

@@ -1,17 +1,10 @@
 import { actualPercentAt, counts, percentByObjective, targetPercentAt, toDateStr, toMs, weeklyHours } from '../../shared/progress';
 import type { TrackerData } from '../../shared/types';
-import { fmtDate, todayStr } from '../util';
+import { fmtDate, objectiveColor, todayStr } from '../util';
+import FundusArt from './FundusArt';
+import Ring from './Ring';
 
 const DAY = 86_400_000;
-
-function Tile({ label, value, tone }: { label: string; value: string; tone?: 'warn' | 'good' }) {
-  return (
-    <div className={`tile ${tone ?? ''}`}>
-      <div className="tile-value">{value}</div>
-      <div className="tile-label">{label}</div>
-    </div>
-  );
-}
 
 function ProgressChart({ data }: { data: TrackerData }) {
   const { tasks, settings } = data;
@@ -61,7 +54,6 @@ export default function Dashboard({ data }: { data: TrackerData }) {
   const { tasks, logs, settings } = data;
   const today = todayStr();
   const c = counts(tasks, today);
-  const byCount = c.total ? (c.done / c.total) * 100 : 0;
   const overall = actualPercentAt(tasks, toMs(today));
   const expected = targetPercentAt(Math.min(toMs(today), toMs(settings.interimDate)), settings);
   const daysLeft = Math.ceil((toMs(settings.interimDate) - toMs(today)) / DAY);
@@ -72,16 +64,26 @@ export default function Dashboard({ data }: { data: TrackerData }) {
 
   return (
     <div className="stack">
-      <div className="tiles">
-        <Tile label="Overall progress (by planned hours)" value={`${overall.toFixed(0)}%`} tone={behind ? 'warn' : 'good'} />
-        <Tile label={`Target by ${fmtDate(settings.interimDate)}`} value={`${settings.targetPercent}%`} />
-        <Tile label={daysLeft >= 0 ? 'Days to interim presentation' : 'Days since interim'} value={String(Math.abs(daysLeft))} />
-        <Tile label="Tasks done" value={`${c.done} / ${c.total}`} />
-        <Tile label="Overdue" value={String(c.overdue)} tone={c.overdue ? 'warn' : undefined} />
-        <Tile label="On hold" value={String(c.onHold)} />
-        <Tile label="Hours logged" value={loggedTotal.toFixed(1)} />
-        <Tile label="Tasks by count" value={`${byCount.toFixed(0)}%`} />
-      </div>
+      <section className="hero" aria-label="Overall progress">
+        <FundusArt className="hero-art" />
+        <Ring percent={overall} expected={expected} target={settings.targetPercent} />
+        <div className="hero-text">
+          <p className={`hero-status ${behind ? 'behind' : 'ontrack'}`}>
+            {behind ? `${(expected - overall).toFixed(0)} points behind the plan` : 'On track with the plan'}
+          </p>
+          <h2>{daysLeft >= 0 ? `${daysLeft} days to the interim presentation` : `Interim presentation was ${Math.abs(daysLeft)} days ago`}</h2>
+          <p className="hero-sub">
+            The plan expects {expected.toFixed(0)}% by today and {settings.targetPercent}% by {fmtDate(settings.interimDate)}. The white tick on the ring marks today's expectation and the amber tick marks the {settings.targetPercent}% interim goal.
+          </p>
+          <ul className="hero-stats">
+            <li><strong>{c.done}/{c.total}</strong> tasks done</li>
+            <li><strong>{c.inProgress}</strong> in progress</li>
+            <li className={c.overdue ? 'alert' : ''}><strong>{c.overdue}</strong> overdue</li>
+            <li><strong>{c.onHold}</strong> on hold</li>
+            <li><strong>{loggedTotal.toFixed(1)}</strong> hours logged</li>
+          </ul>
+        </div>
+      </section>
 
       <section className="card">
         <h2>Progress against the plan</h2>
@@ -93,9 +95,9 @@ export default function Dashboard({ data }: { data: TrackerData }) {
         <ul className="bars">
           {percentByObjective(tasks).map((o) => (
             <li key={o.objective}>
-              <span className="bar-label">{o.objective}</span>
+              <span className="bar-label"><i className="dot" style={{ background: objectiveColor(o.objective) }} />{o.objective}</span>
               <span className="bar-track" role="img" aria-label={`${o.objective}: ${o.percent.toFixed(0)}% done`}>
-                <span className="bar-fill" style={{ width: `${o.percent}%` }} />
+                <span className="bar-fill" style={{ width: `${o.percent}%`, background: objectiveColor(o.objective) }} />
               </span>
               <span className="bar-num">{o.done}/{o.total} · {o.percent.toFixed(0)}%</span>
             </li>

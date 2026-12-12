@@ -6,6 +6,7 @@ import Board from './components/Board';
 import Dashboard from './components/Dashboard';
 import LogView from './components/LogView';
 import Login from './components/Login';
+import FundusArt from './components/FundusArt';
 import More from './components/More';
 import Project from './components/Project';
 
@@ -102,51 +103,81 @@ export default function App() {
 
   const student = me.role === 'student';
   const unread = data ? data.comments.filter((c) => c.author === 'supervisor' && !c.readByStudent).length : 0;
+  const title = TABS.find(([id]) => id === tab)?.[1] ?? '';
 
   return (
-    <div className="app">
-      <header className="topbar">
-        <div>
-          <h1>DR research progress</h1>
-          <span className="muted small">{student ? 'Student view (you can edit)' : 'Supervisor view (read only, comments allowed)'}</span>
+    <div className="shell">
+      <aside className="side">
+        <div className="brand">
+          <FundusArt className="brand-mark" />
+          <div>
+            <strong>DR research</strong>
+            <span>{student ? 'Student' : 'Supervisor'}</span>
+          </div>
         </div>
-        <div className="row">
-          {student && <span className={`save ${save}`} role="status">{save === 'saved' ? 'All changes saved' : save === 'saving' ? 'Saving…' : 'Not saved. Retrying…'}</span>}
-          <button className="btn" onClick={() => void api.logout().finally(signedOut)}>Sign out</button>
-        </div>
-      </header>
+        <nav className="nav" aria-label="Sections">
+          {TABS.map(([id, label]) => (
+            <button key={id} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
+              <Icon name={id} />
+              <span>{label}</span>
+              {id === 'board' && student && unread > 0 ? <span className="badge new">{unread}</span> : null}
+            </button>
+          ))}
+        </nav>
+      </aside>
 
-      <nav className="tabs" aria-label="Sections">
-        {TABS.map(([id, label]) => (
-          <button key={id} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
-            {label}{id === 'board' && student && unread > 0 ? <span className="badge new">{unread}</span> : null}
-          </button>
-        ))}
-      </nav>
+      <div className="content">
+        <header className="page-head">
+          <div>
+            <h1>{title}</h1>
+            <p className="muted small">{student ? 'You can edit everything here.' : 'Read-only view. You can add comments.'}</p>
+          </div>
+          <div className="row">
+            {student && <span className={`save ${save}`} role="status">{save === 'saved' ? 'All changes saved' : save === 'saving' ? 'Saving…' : 'Not saved. Retrying…'}</span>}
+            <button className="btn" onClick={() => void api.logout().finally(signedOut)}>Sign out</button>
+          </div>
+        </header>
 
-      {student && unread > 0 && (
-        <div className="banner">
-          You have {unread} new comment{unread > 1 ? 's' : ''} from your supervisor.
-          <button className="btn" onClick={() => void api.markRead().then((r) => setData((d) => (d ? { ...d, comments: r.comments } : d)))}>Mark all as read</button>
-        </div>
-      )}
-      {error && <div className="banner error" role="alert">{error}</div>}
-
-      <main>
-        {!data ? (
-          <p className="muted">Loading your data…</p>
-        ) : tab === 'dashboard' ? (
-          <Dashboard data={data} />
-        ) : tab === 'project' ? (
-          <Project data={data} />
-        ) : tab === 'board' ? (
-          <Board data={data} role={me.role} onTasks={(tasks) => change({ tasks })} onComment={addComment} />
-        ) : tab === 'log' ? (
-          <LogView data={data} role={me.role} onLogs={(logs) => change({ logs })} onComment={addComment} />
-        ) : (
-          <More data={data} role={me.role} onSettings={(settings) => change({ settings })} />
+        {student && unread > 0 && (
+          <div className="banner">
+            You have {unread} new comment{unread > 1 ? 's' : ''} from your supervisor.
+            <button className="btn" onClick={() => void api.markRead().then((r) => setData((d) => (d ? { ...d, comments: r.comments } : d)))}>Mark all as read</button>
+          </div>
         )}
-      </main>
+        {error && <div className="banner error" role="alert">{error}</div>}
+
+        <main>
+          {!data ? (
+            <p className="muted">Loading your data…</p>
+          ) : tab === 'dashboard' ? (
+            <Dashboard data={data} />
+          ) : tab === 'project' ? (
+            <Project data={data} />
+          ) : tab === 'board' ? (
+            <Board data={data} role={me.role} onTasks={(tasks) => change({ tasks })} onComment={addComment} />
+          ) : tab === 'log' ? (
+            <LogView data={data} role={me.role} onLogs={(logs) => change({ logs })} onComment={addComment} />
+          ) : (
+            <More data={data} role={me.role} onSettings={(settings) => change({ settings })} />
+          )}
+        </main>
+      </div>
     </div>
+  );
+}
+
+const ICONS: Record<Tab, string> = {
+  dashboard: 'M4 13h6V4H4v9zm0 7h6v-5H4v5zm9 0h7v-9h-7v9zm0-16v5h7V4h-7z',
+  project: 'M7 3h7l5 5v13H7V3zm7 1.5V9h4.5L14 4.5zM9 13h8v1.5H9V13zm0 3h8v1.5H9V16z',
+  board: 'M4 4h5v16H4V4zm6.5 0h5v10h-5V4zM17 4h3v6h-3V4z',
+  log: 'M5 3h12a2 2 0 012 2v16H7a2 2 0 01-2-2V3zm3 4v1.5h8V7H8zm0 4v1.5h8V11H8zm0 4v1.5h5V15H8z',
+  more: 'M4 7h9v2H4V7zm11 0h5v2h-5V7zM4 15h5v2H4v-2zm7 0h9v2h-9v-2zM13 5h2v6h-2V5zM9 13h2v6H9v-6z',
+};
+
+function Icon({ name }: { name: Tab }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d={ICONS[name]} fill="currentColor" />
+    </svg>
   );
 }

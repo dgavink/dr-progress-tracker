@@ -1,6 +1,7 @@
 import { PROJECT } from '../../shared/project';
 import { percentByObjective } from '../../shared/progress';
 import type { TrackerData } from '../../shared/types';
+import { objectiveColor } from '../util';
 
 export default function Project({ data }: { data: TrackerData }) {
   const progress = new Map(percentByObjective(data.tasks).map((o) => [o.objective, o]));
@@ -36,7 +37,7 @@ export default function Project({ data }: { data: TrackerData }) {
                 <p>{o.text}</p>
                 <div className="bar-line">
                   <span className="bar-track" role="img" aria-label={`${o.title}: ${(p?.percent ?? 0).toFixed(0)}% done`}>
-                    <span className="bar-fill" style={{ width: `${p?.percent ?? 0}%` }} />
+                    <span className="bar-fill" style={{ width: `${p?.percent ?? 0}%`, background: objectiveColor(o.tag) }} />
                   </span>
                   <span className="bar-num">{p ? `${p.done}/${p.total} tasks · ${p.percent.toFixed(0)}%` : 'No tasks yet'}</span>
                 </div>

@@ -23,3 +23,12 @@ export function download(filename: string, text: string, type: string) {
 }
 
 export const csvCell = (v: string | number): string => `"${String(v).replace(/"/g, '""')}"`;
+
+import { OBJECTIVES } from '../shared/types';
+
+/** One stable colour per objective, used for card stripes, chips and progress bars. */
+export function objectiveColor(objective: string): string {
+  const i = Math.max(0, OBJECTIVES.indexOf(objective as (typeof OBJECTIVES)[number]));
+  const hue = (i * 47 + 195) % 360;
+  return `hsl(${hue} 58% 48%)`;
+}
