@@ -238,10 +238,14 @@ fieldset:disabled input, fieldset:disabled select, fieldset:disabled textarea { 
   .proj-cols { grid-template-columns: 1fr; }
   .obj-card.main { grid-column: auto; }
   .obj-foot { grid-template-columns: 1fr; gap: .3rem; }
-  .login-page { grid-template-columns: 1fr; }
-  .login-brand { min-height: 0; padding: 2.2rem 0 .4rem; } .login-art { width: 170px; }
-  .login-side { place-items: start center; padding: 1.2rem 1.4rem 2rem; }
-  .login h1 { font-size: 1.55rem; }
+  /* logo and form sit together in the middle of the screen; the free space goes above and below */
+  .login-page { grid-template-columns: 1fr; min-height: 100dvh; align-content: center; gap: .9rem; padding: 2rem 0; }
+  .login-brand { min-height: 0; overflow: visible; } .login-art { width: 150px; }
+  .login-side { place-items: center; padding: 0 1.4rem; }
+  .login { gap: .75rem; }
+  .login h1 { font-size: 1.5rem; line-height: 1.2; text-align: center; }
+  .login > p { margin-top: -.5rem; text-align: center; line-height: 1.35; }
+  .login .login-credits { align-items: center; margin: -.6rem 0 .4rem; line-height: 1.35; }
   .login-sup { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
