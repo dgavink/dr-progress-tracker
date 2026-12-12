@@ -111,8 +111,8 @@ export default function App() {
         <div className="brand">
           <RetinaLive className="brand-mark" />
           <div>
-            <strong>DR research</strong>
-            <span>{student ? 'Student' : 'Supervisor'}</span>
+            <strong>Research</strong>
+            <span>{student ? 'Gavin' : 'Supervisor'}</span>
           </div>
         </div>
         <nav className="nav" aria-label="Sections">
