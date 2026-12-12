@@ -73,7 +73,7 @@ export default function Dashboard({ data }: { data: TrackerData }) {
           </p>
           <h2>{daysLeft >= 0 ? `${daysLeft} days to the interim presentation` : `Interim presentation was ${Math.abs(daysLeft)} days ago`}</h2>
           <p className="hero-sub">
-            The plan expects {expected.toFixed(0)}% by today and {settings.targetPercent}% by {fmtDate(settings.interimDate)}. The white tick on the ring marks today's expectation and the amber tick marks the {settings.targetPercent}% interim goal.
+            The plan expects {expected.toFixed(0)}% by today and {settings.targetPercent}% by {fmtDate(settings.interimDate)}. The dark tick on the ring marks today's expectation and the amber tick marks the {settings.targetPercent}% interim goal.
           </p>
           <ul className="hero-stats">
             <li><strong>{c.done}/{c.total}</strong> tasks done</li>

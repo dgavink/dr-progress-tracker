@@ -21,8 +21,8 @@ export default function Ring({ percent, expected, target }: Props) {
     <svg className="ring" viewBox="0 0 200 200" role="img" aria-label={`${percent.toFixed(0)}% done. The plan expects ${expected.toFixed(0)}% by today and ${target}% by the interim presentation.`}>
       <defs>
         <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#F5B650" />
-          <stop offset="1" stopColor="#EF7C3A" />
+          <stop offset="0" stopColor="#E0956E" />
+          <stop offset="1" stopColor="#C96442" />
         </linearGradient>
       </defs>
       <circle cx="100" cy="100" r={R} className="ring-track" />

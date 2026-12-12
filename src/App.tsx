@@ -167,17 +167,17 @@ export default function App() {
 }
 
 const ICONS: Record<Tab, string> = {
-  dashboard: 'M4 13h6V4H4v9zm0 7h6v-5H4v5zm9 0h7v-9h-7v9zm0-16v5h7V4h-7z',
-  project: 'M7 3h7l5 5v13H7V3zm7 1.5V9h4.5L14 4.5zM9 13h8v1.5H9V13zm0 3h8v1.5H9V16z',
-  board: 'M4 4h5v16H4V4zm6.5 0h5v10h-5V4zM17 4h3v6h-3V4z',
-  log: 'M5 3h12a2 2 0 012 2v16H7a2 2 0 01-2-2V3zm3 4v1.5h8V7H8zm0 4v1.5h8V11H8zm0 4v1.5h5V15H8z',
-  more: 'M4 7h9v2H4V7zm11 0h5v2h-5V7zM4 15h5v2H4v-2zm7 0h9v2h-9v-2zM13 5h2v6h-2V5zM9 13h2v6H9v-6z',
+  dashboard: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+  project: 'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6',
+  board: 'M4 4h5v16H4zM10.5 4h5v10h-5zM17 4h3v6h-3z',
+  log: 'M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2zM8 8h7M8 12h7M8 16h4',
+  more: 'M4 7h9M17 7h3M4 17h3M11 17h9M13 4v6M9 14v6',
 };
 
 function Icon({ name }: { name: Tab }) {
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d={ICONS[name]} fill="currentColor" />
+      <path d={ICONS[name]} />
     </svg>
   );
 }

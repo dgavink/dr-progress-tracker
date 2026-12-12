@@ -29,6 +29,6 @@ import { OBJECTIVES } from '../shared/types';
 /** One stable colour per objective, used for card stripes, chips and progress bars. */
 export function objectiveColor(objective: string): string {
   const i = Math.max(0, OBJECTIVES.indexOf(objective as (typeof OBJECTIVES)[number]));
-  const hue = (i * 47 + 195) % 360;
-  return `hsl(${hue} 58% 48%)`;
+  const hue = (i * 41 + 14) % 360;
+  return `hsl(${hue} 42% 50%)`;
 }
