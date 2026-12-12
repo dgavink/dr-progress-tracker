@@ -2,7 +2,6 @@ import { PROJECT } from '../../shared/project';
 import { overallPercent, percentByObjective } from '../../shared/progress';
 import type { TrackerData } from '../../shared/types';
 import { fmtDate, objectiveColor } from '../util';
-import RetinaLive from './RetinaLive';
 
 const DETAIL_KEYS = new Set(['Student', 'Registration number', 'Supervisor']);
 
@@ -15,7 +14,6 @@ export default function Project({ data }: { data: TrackerData }) {
   return (
     <div className="proj">
       <section className="proj-hero">
-        <RetinaLive className="proj-art" />
         <p className="proj-kicker">Final-year research project</p>
         <h2 className="proj-title">{PROJECT.title}</h2>
         <ul className="proj-people">

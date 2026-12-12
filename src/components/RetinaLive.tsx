@@ -24,7 +24,7 @@ export default function RetinaLive({ className }: { className?: string }) {
         </radialGradient>
         <radialGradient id={`${id}-disc`} cx="50%" cy="50%" r="50%">
           <stop offset="0" stopColor="#ffe9c4" />
-          <stop offset="1" stopColor="#d97757" stopOpacity=".15" />
+          <stop offset="1" stopColor="#e9dcbc" stopOpacity=".15" />
         </radialGradient>
         <linearGradient id={`${id}-sweep`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#f5f4ed" stopOpacity="0" />
@@ -51,7 +51,7 @@ export default function RetinaLive({ className }: { className?: string }) {
           </g>
         ))}
       </g>
-      <circle cx="200" cy="200" r="190" fill="none" stroke="#d97757" strokeOpacity=".4" strokeWidth="2" />
+      <circle cx="200" cy="200" r="190" fill="none" stroke="#e9dcbc" strokeOpacity=".4" strokeWidth="2" />
     </svg>
   );
 }
